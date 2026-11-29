@@ -5,13 +5,35 @@
   min-height: 100vh;
 }
 
-.card {
-  background-color: #242b33;
+ .card {
+  background-color: #242a33;
   color: white;
-  padding: 10px;
-  border-radius: 10px;
+  padding: 24px;
+  border-radius: 14px;
   margin-top: 10px;
-  width: 300px;
+  flex: 1;
+  min-width: 220px;
+  border: 1px solid #374151;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  background: linear-gradient(135deg, #242a33, #312454);
+  border-color: #8b5cf6;
+  box-shadow: 0 0 25px #8b5cf640;
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  font-size: 15px;
+  color: #9ca3af;
+  margin: 0;
+}
+
+.card p {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 12px 0 0;
 }
 
 .cards {
@@ -20,4 +42,223 @@
   gap: 20px;
   flex-wrap:wrap;
   justify-content: center;
+}
+.graficos-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.grafico,
+.grafico-pizza {
+  background-color: #242a33;
+  padding: 20px;
+  border-radius: 12px;
+  min-width: 0;
+}
+@media (max-width: 768px) {
+  .graficos-container {
+    grid-template-columns: 1fr;
+  }
+}
+.btn-nova-transacao {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-nova-transacao:hover {
+  background: linear-gradient(135deg, #9333ea, #2563eb);
+  box-shadow: 0 0 20px #7c3aed66;
+  transform: translateY(-2px);
+}
+
+.formulario {
+  background-color: #242a33;
+  padding: 24px;
+  border-radius: 12px;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.formulario input,
+.formulario select {
+  background-color: #15191f;
+  color: #ffffff;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+  border-color: #8b5cf6;
+}.formulario button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.formulario button:first-of-type {
+  background-color: #22c55e;
+  color: white;
+}
+
+.formulario button:last-of-type {
+  background-color: #374151;
+  color: white;
+}
+
+.formulario button:hover {
+  filter: brightness(1.2);
+  transform: translateY(-2px);
+}
+.transacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background-color: #242a33;
+  padding: 18px;
+  border-radius: 10px;
+  margin-top: 12px;
+  gap: 15px;
+}
+
+.transacao-info {
+  flex: 1;
+}
+
+.transacao-info h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.transacao-info span {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.valor {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.valor.receita {
+  color: #22c55e;
+}
+
+.valor.despesa {
+  color: #ef4444;
+}
+.transacao-acoes {
+  display: flex;
+  gap: 10px;
+}
+
+.transacao-acoes button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.transacao-acoes button:first-child {
+  background-color: #2563eb;
+  color: white;
+}
+
+.transacao-acoes button:last-child {
+  background-color: #dc2626;
+  color: white;
+}
+
+.transacao-acoes button:hover {
+  filter: brightness(1.2);
+  transform: translateY(-2px);
+}
+.historico select {
+  background-color: #242a33;
+  color: #ffffff;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.historico select:focus {
+  border-color: #8b5cf6;
+}
+.card .positivo {
+  color: #22c55e;
+}
+
+.card .negativo {
+  color: #ef4444;
+}
+
+.card .neutro {
+  color: #ffffff;
+}
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.marca h1 {
+  font-size: 32px;
+  margin: 0;
+}
+
+.marca h1 span {
+  color: #8b5cf6;
+}
+
+.marca p {
+  color: #9ca3af;
+  font-size: 14px;
+  margin-top: 8px;
+}
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .cards {
+    flex-direction: column;
+  }
 }

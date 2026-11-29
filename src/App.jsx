@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import './App.css';
-import{
+import {
   BarChart,
   Bar,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Legend
 } from "recharts";
 
 
@@ -33,16 +36,38 @@ function App() {
   const receita = transacoes
     .filter(t => t.tipo === "receita")
     .reduce((total, t) => total + t.valor, 0);
+  const despesasPorCategoria = transacoes
+    .filter(t => t.tipo === "despesa")
+    .reduce((grupos, t) => {
+      const categoria = t.categoria || "sem categoria";
+
+      grupos[categoria] = (grupos[categoria] || 0) + t.valor;
+      return grupos;
+    }, {});
 
   const Despesas = transacoes
     .filter(t => t.tipo === "despesa")
     .reduce((total, t) => total + t.valor, 0);
+  const coresCategorias = {
+    "Alimentação": "#8b5cf6",
+    "Transporte": "#3b82f6",
+    "Lazer": "#ec4899",
+    "Moradia": "#22c55e",
+    "Saúde": "#ef4444",
+    "Outros": "#f59e0b"
+  };
+  const dadosGraficoPizza = Object.entries(despesasPorCategoria)
+    .map(([categoria, valor]) => ({
+      name: categoria,
+      value: valor,
+      fill: coresCategorias[categoria] || "64748b"
+    }));
 
   const saldo = receita - Despesas;
   const dadosGrafico = [
-  { nome: "Receitas", valor: receita, fill: "#22c55e" },
-  { nome: "Despesas", valor: Despesas, fill: "#ef4444" }
-];
+    { nome: "Receitas", valor: receita, fill: "#22c55e" },
+    { nome: "Despesas", valor: Despesas, fill: "#ef4444" }
+  ];
   const transacoesFiltradas = transacoes.filter(t => {
     const tipoCorreto =
       filtroTipo === "todas" || t.tipo === filtroTipo;
@@ -130,9 +155,19 @@ function App() {
   }
   return (
     <div className='container'>
-      <h1>FinanceFlow</h1>
-      <p>Seu controle financeiro inteligente</p>
-      <button onClick={abrirNovaTransacao}> Nova Transação </button>
+     <header className="cabecalho">
+  <div className="marca">
+    <h1>Finance<span>Flow</span></h1>
+    <p>Seu controle financeiro inteligente</p>
+  </div>
+
+  <button
+    className="btn-nova-transacao"
+    onClick={abrirNovaTransacao}
+  >
+    + Nova Transação
+  </button>
+</header>
       {mostrarFormulario && (
         <div className='formulario'>
           <h2>  {editandoId !== null ? "Editar Transação" : "Nova Transação"}
@@ -172,32 +207,54 @@ function App() {
       )}
       <h2>Resumo Financeiro</h2>
       <div className='cards'>
-        <div className='card'>
-          <h3>Saldo Total</h3>
-          <p>{formatarMoeda(saldo)}</p>
-        </div>
+        <div className="card">
+  <h3>Saldo Total</h3>
+  <p className={saldo > 0 ? "positivo" : saldo < 0 ? "negativo" : "neutro"}>
+    {formatarMoeda(saldo)}
+  </p>
+</div>
         <div className='card'>
           <h3>Receitas</h3>
-          <p>{formatarMoeda(receita)}</p>
+          <p className="positivo">{formatarMoeda(receita)}</p>
         </div>
         <div className='card'>
           <h3>Despesas</h3>
-          <p>{formatarMoeda(Despesas)}</p>
+         <p className="negativo">{formatarMoeda(Despesas)}</p>
         </div>
       </div>
-      <div className="grafico">
-  <h2>Receitas x Despesas</h2>
+      <div className="graficos-container">
+        <div className="grafico">
+          <h2>Receitas x Despesas</h2>
 
-  <ResponsiveContainer width="100%" height={300}>
-    <BarChart data={dadosGrafico}>
-      <CartesianGrid strokeDasharray="3 3" />
-      <XAxis dataKey="nome" />
-      <YAxis />
-      <Tooltip formatter={(valor) => formatarMoeda(valor)} />
-     <Bar dataKey="valor" radius={[8, 8, 0, 0]} />
-    </BarChart>
-  </ResponsiveContainer>
-</div>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={dadosGrafico}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="nome"  stroke="#9ca3af"/>
+              <YAxis stroke='#9ca3af' />
+              <Tooltip formatter={(valor) => formatarMoeda(valor)} />
+              <Bar dataKey="valor" radius={[8, 8, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <div className="grafico-pizza">
+          <h2>Despesas por categoria</h2>
+
+          <ResponsiveContainer width="100%" height={300}>
+            <PieChart>
+              <Pie
+                data={dadosGraficoPizza}
+                dataKey="value"
+                nameKey="name"
+                innerRadius={60}
+                outerRadius={100}
+                fill="#8b5cf6"
+              />
+              <Tooltip formatter={(valor) => formatarMoeda(valor)} />
+              <Legend />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
       <div className='historico'>
         <h2>Histórico de Transação</h2>
         <select value={filtroTipo} onChange={(e) => setFiltroTipo(e.target.value)}>
@@ -224,12 +281,27 @@ function App() {
         )}
         {transacoesFiltradas.map((transacao) => (
           <div key={transacao.id} className="transacao">
-            <p>{transacao.descricao}</p>
-            <p>{formatarMoeda(transacao.valor)}</p>
-            <p>{transacao.tipo}</p>
-            <p>Categoria: {transacao.categoria || "Sem Categoria"}</p>
-            <button onClick={() => editarTransacao(transacao)}>Editar</button>
-            <button onClick={() => excluirTransacao(transacao.id)}> Excluir </button>
+
+            <div className="transacao-info">
+              <h3>{transacao.descricao}</h3>
+              <span>{transacao.categoria || "Sem Categoria"}</span>
+            </div>
+
+            <p className={`valor ${transacao.tipo}`}>
+              {transacao.tipo === "receita" ? "+" : "-"}
+              {formatarMoeda(transacao.valor)}
+            </p>
+
+            <div className="transacao-acoes">
+              <button onClick={() => editarTransacao(transacao)}>
+                Editar
+              </button>
+
+              <button onClick={() => excluirTransacao(transacao.id)}>
+                Excluir
+              </button>
+            </div>
+
           </div>
 
         ))}
